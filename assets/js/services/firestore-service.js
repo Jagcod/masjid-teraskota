@@ -91,8 +91,8 @@ const FirestoreService = (() => {
         try {
             const projectId = (typeof FIREBASE_CONFIG !== 'undefined' && FIREBASE_CONFIG.projectId) || 'masjidtv-57edd';
             const url = 'https://firestore.googleapis.com/v1/projects/' + projectId + '/databases/(default)/documents/' + collection + '?pageSize=100';
-            const resp = await fetch(url);
-            if (!resp.ok) return [];
+            const resp = await fetch(url, { cache: 'no-store' });
+            if (!resp.ok) return null;
             const data = await resp.json();
             if (!data.documents || !data.documents.length) return [];
             return data.documents.map(doc => {
@@ -102,7 +102,7 @@ const FirestoreService = (() => {
             });
         } catch (e) {
             console.warn('[Firestore REST Fallback] Collection ' + collection + ' error:', e.message);
-            return [];
+            return null;
         }
     }
 
@@ -110,7 +110,8 @@ const FirestoreService = (() => {
         try {
             const projectId = (typeof FIREBASE_CONFIG !== 'undefined' && FIREBASE_CONFIG.projectId) || 'masjidtv-57edd';
             const url = 'https://firestore.googleapis.com/v1/projects/' + projectId + '/databases/(default)/documents/' + collection + '/' + docId;
-            const resp = await fetch(url);
+            const resp = await fetch(url, { cache: 'no-store' });
+            if (resp.status === 404) return { _notFound: true };
             if (!resp.ok) return null;
             const doc = await resp.json();
             if (!doc || !doc.fields) return null;
@@ -122,17 +123,27 @@ const FirestoreService = (() => {
         }
     }
 
+    function updateDocCache(collection, docId, data) {
+        try {
+            if (data === null) {
+                localStorage.removeItem('masjid_cache_doc_' + collection + '_' + docId);
+            } else {
+                localStorage.setItem('masjid_cache_doc_' + collection + '_' + docId, JSON.stringify({ id: docId, ...data }));
+            }
+            localStorage.removeItem('masjid_cache_col_' + collection);
+        } catch (e) {}
+    }
+
     // ── CRUD Operations ──
 
     /**
-     * Get a single document (Cache First -> SDK -> Fast REST Fallback)
+     * Get a single document (SDK -> Fast REST Fallback -> Cache fallback when offline)
      */
     async function getDocument(collection, docId) {
         if (!docId || String(docId).startsWith('local_')) {
             return getDemoData(collection, docId);
         }
 
-        // 1. Coba ambil dari Cache Instan (0 ms)
         let cachedDoc = null;
         try {
             const cStr = localStorage.getItem('masjid_cache_doc_' + collection + '_' + docId);
@@ -144,21 +155,29 @@ const FirestoreService = (() => {
         }
 
         try {
-            // Coba SDK dengan timeout singkat 2 detik
-            const getPromise = _db.collection(collection).doc(docId).get();
-            const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('SDK timeout')), 2000));
+            const getPromise = _db.collection(collection).doc(docId).get({ source: 'server' }).catch(() => _db.collection(collection).doc(docId).get());
+            const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('SDK timeout')), 2500));
             const doc = await Promise.race([getPromise, timeoutPromise]);
-            if (doc.exists) {
+            if (doc && doc.exists) {
                 const res = { id: doc.id, ...doc.data() };
                 try { localStorage.setItem('masjid_cache_doc_' + collection + '_' + docId, JSON.stringify(res)); } catch(e) {}
                 return res;
+            }
+            if (doc && doc.exists === false) {
+                // Dokumen memang tidak ada di Firestore server: bersihkan cache lama agar tidak menghidupkan data terhapus
+                try { localStorage.removeItem('masjid_cache_doc_' + collection + '_' + docId); } catch(e) {}
+                return null;
             }
         } catch (error) {
             console.warn('[Firestore] SDK getDocument ' + collection + '/' + docId + ' slow/failed, using REST API:', error.message);
         }
 
-        // 2. Fallback instan ke REST API Google (~200ms)
+        // Fallback instan ke REST API Google (~200ms)
         const restDoc = await fetchDocumentRest(collection, docId);
+        if (restDoc && restDoc._notFound) {
+            try { localStorage.removeItem('masjid_cache_doc_' + collection + '_' + docId); } catch(e) {}
+            return null;
+        }
         if (restDoc) {
             try { localStorage.setItem('masjid_cache_doc_' + collection + '_' + docId, JSON.stringify(restDoc)); } catch(e) {}
             return restDoc;
@@ -168,10 +187,9 @@ const FirestoreService = (() => {
     }
 
     /**
-     * Get all documents from a collection (Instant Local Cache + Fast REST Fallback)
+     * Get all documents from a collection (SDK -> Fast REST Fallback -> Cache fallback when offline)
      */
     async function getCollection(collection, options = {}) {
-        // 1. Cache Instan dari LocalStorage (Data langsung muncul 0 milidetik!)
         let cachedItems = null;
         try {
             const cachedStr = localStorage.getItem('masjid_cache_col_' + collection);
@@ -185,8 +203,9 @@ const FirestoreService = (() => {
         }
 
         let cloudDocs = null;
+        let fetchedFromCloud = false;
 
-        // 2. Coba fetch via Firebase SDK (Timeout 2 detik agar tidak pernah nunggu lama)
+        // Coba fetch via Firebase SDK (prefer server so deleted/updated items sync across devices)
         try {
             let query = _db.collection(collection);
 
@@ -202,29 +221,37 @@ const FirestoreService = (() => {
                 query = query.limit(options.limit);
             }
 
-            const getPromise = query.get();
-            const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('SDK timeout')), 2000));
+            const getPromise = query.get({ source: 'server' }).catch(() => query.get());
+            const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('SDK timeout')), 2500));
             const snapshot = await Promise.race([getPromise, timeoutPromise]);
             cloudDocs = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            fetchedFromCloud = true;
         } catch (error) {
             console.warn('[Firestore] SDK getCollection ' + collection + ' slow/failed, using REST API fallback:', error.message);
         }
 
-        // 3. Jika SDK timeout atau gagal, LANGSUNG ambil dari REST API Google (~200ms)
-        if (!cloudDocs) {
-            cloudDocs = await fetchCollectionRest(collection);
-            // Terapkan client-side filter jika ada options.where
-            if (options.where && options.where.length > 0) {
-                cloudDocs = cloudDocs.filter(doc => {
-                    return options.where.every(([f, op, val]) => {
-                        if (op === '==') return doc[f] === val;
-                        return true;
+        // Jika SDK timeout atau gagal, ambil dari REST API Google
+        if (!fetchedFromCloud) {
+            const restDocs = await fetchCollectionRest(collection);
+            if (restDocs !== null) {
+                fetchedFromCloud = true;
+                cloudDocs = restDocs;
+                if (options.where && options.where.length > 0) {
+                    cloudDocs = cloudDocs.filter(doc => {
+                        return options.where.every(([f, op, val]) => {
+                            if (op === '==') return doc[f] === val;
+                            return true;
+                        });
                     });
-                });
+                }
             }
         }
 
-        // Gabungkan dengan dokumen lokal temporary jika ada
+        if (!fetchedFromCloud) {
+            return cachedItems || getDemoCollection(collection, options);
+        }
+
+        // Gabungkan hanya dengan dokumen lokal sementara (local_*) yang belum terkirim
         const demoDocs = getDemoCollection(collection, options);
         const localOnlyDocs = demoDocs.filter(d => String(d.id).startsWith('local_'));
         let combined = [...(cloudDocs || [])];
@@ -234,14 +261,14 @@ const FirestoreService = (() => {
             }
         });
 
-        // 4. Update cache LocalStorage agar buka berikutnya instan
-        if (combined && combined.length >= 0) {
+        // Update cache LocalStorage (termasuk jika kosong agar data terhapus tidak hidup kembali)
+        if (!options.where && !options.limit) {
             try {
                 localStorage.setItem('masjid_cache_col_' + collection, JSON.stringify(combined));
             } catch(e) {}
         }
 
-        return combined.length > 0 ? combined : (cachedItems || []);
+        return combined;
     }
 
     /**
@@ -280,7 +307,7 @@ const FirestoreService = (() => {
             }
 
             const setPromise = _db.collection(collection).doc(docId).set(docData, { merge: true });
-            const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('Firestore setDocument timeout')), 5000));
+            const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('Koneksi ke server database terlalu lambat (timeout).')), 8000));
             await Promise.race([setPromise, timeoutPromise]);
             return { id: docId, ...data };
         } catch (error) {
@@ -288,9 +315,10 @@ const FirestoreService = (() => {
             if (error.code === 'permission-denied' || (error.message && error.message.toLowerCase().includes('permission'))) {
                 throw new Error('Akses ditolak database Firebase (Permission Denied). Buka Firebase Console > Firestore Database > Rules, ubah menjadi "allow read, write: if true;" agar tersinkron ke semua perangkat (TV & Laptop).');
             }
-            // Log but still warn about sync failure
-            console.error('[Firestore] Data hanya tersimpan lokal, TIDAK tersinkron ke perangkat lain:', error.message);
-            return { id: docId, ...data, _localOnly: true };
+            if (error.code === 'invalid-argument' || (error.message && error.message.toLowerCase().includes('exceeds'))) {
+                throw new Error('Ukuran data atau gambar terlalu besar untuk disimpan ke cloud (maks 1MB). Gunakan file yang lebih kecil.');
+            }
+            throw new Error('Gagal menyinkronkan ke server TV: ' + (error.message || 'Periksa koneksi internet Anda.'));
         }
     }
 
@@ -311,6 +339,7 @@ const FirestoreService = (() => {
                 updatedAt: timestamp
             };
             saveDemoStore(store);
+            localStorage.removeItem('masjid_cache_col_' + collection);
             notifyLocalChange(collection, localDocId);
         } catch(e) {}
 
@@ -327,10 +356,10 @@ const FirestoreService = (() => {
             };
 
             const addPromise = _db.collection(collection).add(docData);
-            const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('Firestore add timeout')), 5000));
+            const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('Koneksi ke server database terlalu lambat (timeout).')), 8000));
             const ref = await Promise.race([addPromise, timeoutPromise]);
             
-            // Simpan juga dengan ID asli dari Firestore ke local demo store
+            // Simpan juga dengan ID asli dari Firestore ke local demo store & refresh cache
             try {
                 const store = getDemoStore();
                 if (store[collection]) {
@@ -338,6 +367,7 @@ const FirestoreService = (() => {
                     store[collection][ref.id] = { ...data, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
                     saveDemoStore(store);
                 }
+                updateDocCache(collection, ref.id, data);
             } catch(e) {}
 
             return { id: ref.id, ...data };
@@ -346,7 +376,10 @@ const FirestoreService = (() => {
             if (error.code === 'permission-denied' || (error.message && error.message.toLowerCase().includes('permission'))) {
                 throw new Error('Akses ditolak database Firebase (Permission Denied). Harap ubah Rules di Firebase Console menjadi "allow read, write: if true;".');
             }
-            return { id: localDocId, ...data };
+            if (error.code === 'invalid-argument' || (error.message && error.message.toLowerCase().includes('exceeds'))) {
+                throw new Error('Ukuran data atau gambar terlalu besar (maks 1MB). Kompres atau pilih gambar lebih kecil.');
+            }
+            throw new Error('Gagal mengirim data ke server TV: ' + (error.message || 'Periksa koneksi internet Anda.'));
         }
     }
 
@@ -364,8 +397,9 @@ const FirestoreService = (() => {
                     updatedAt: new Date().toISOString()
                 };
                 saveDemoStore(store);
-                notifyLocalChange(collection, docId);
             }
+            updateDocCache(collection, docId, data);
+            notifyLocalChange(collection, docId);
         } catch(e) {}
 
         if (!_isOnline || String(docId).startsWith('local_')) {
@@ -374,11 +408,11 @@ const FirestoreService = (() => {
 
         try {
             const timestamp = firebase.firestore.FieldValue.serverTimestamp();
-            const updatePromise = _db.collection(collection).doc(docId).update({
+            const updatePromise = _db.collection(collection).doc(docId).set({
                 ...data,
                 updatedAt: timestamp
-            });
-            const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('Firestore update timeout')), 5000));
+            }, { merge: true });
+            const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('Koneksi ke server database terlalu lambat (timeout).')), 8000));
             await Promise.race([updatePromise, timeoutPromise]);
             return { id: docId, ...data };
         } catch (error) {
@@ -386,7 +420,10 @@ const FirestoreService = (() => {
             if (error.code === 'permission-denied' || (error.message && error.message.toLowerCase().includes('permission'))) {
                 throw new Error('Akses ditolak database Firebase (Permission Denied). Harap ubah Rules di Firebase Console menjadi "allow read, write: if true;".');
             }
-            return { id: docId, ...data };
+            if (error.code === 'invalid-argument' || (error.message && error.message.toLowerCase().includes('exceeds'))) {
+                throw new Error('Ukuran data atau gambar terlalu besar (maks 1MB).');
+            }
+            throw new Error('Gagal memperbarui data ke server TV: ' + (error.message || 'Periksa koneksi internet Anda.'));
         }
     }
 
@@ -400,8 +437,9 @@ const FirestoreService = (() => {
             if (store[collection] && store[collection][docId]) {
                 delete store[collection][docId];
                 saveDemoStore(store);
-                notifyLocalChange(collection, docId);
             }
+            updateDocCache(collection, docId, null);
+            notifyLocalChange(collection, docId);
         } catch(e) {}
 
         if (!_isOnline || String(docId).startsWith('local_')) {
@@ -410,12 +448,12 @@ const FirestoreService = (() => {
 
         try {
             const deletePromise = _db.collection(collection).doc(docId).delete();
-            const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('Firestore delete timeout')), 2500));
+            const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('Firestore delete timeout')), 6000));
             await Promise.race([deletePromise, timeoutPromise]);
             return true;
         } catch (error) {
             console.warn(`[Firestore] deleteDocument ${collection}/${docId} notice:`, error.message);
-            return true;
+            throw new Error('Gagal menghapus data di server: ' + (error.message || 'Periksa koneksi internet.'));
         }
     }
 
@@ -431,8 +469,10 @@ const FirestoreService = (() => {
             if (store[collection]) {
                 docIds.forEach(id => {
                     delete store[collection][id];
+                    try { localStorage.removeItem('masjid_cache_doc_' + collection + '_' + id); } catch(e) {}
                 });
                 saveDemoStore(store);
+                localStorage.removeItem('masjid_cache_col_' + collection);
                 notifyLocalChange(collection, docIds[0]);
             }
         } catch(e) {}
@@ -455,7 +495,7 @@ const FirestoreService = (() => {
 
             if (count > 0) {
                 const commitPromise = batch.commit();
-                const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('Firestore batch delete timeout')), 3500));
+                const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('Firestore batch delete timeout')), 6000));
                 await Promise.race([commitPromise, timeoutPromise]);
             }
             return true;
@@ -483,8 +523,11 @@ const FirestoreService = (() => {
             .onSnapshot(
                 (doc) => {
                     if (doc.exists) {
-                        callback({ id: doc.id, ...doc.data() });
+                        const res = { id: doc.id, ...doc.data() };
+                        try { localStorage.setItem('masjid_cache_doc_' + collection + '_' + docId, JSON.stringify(res)); } catch(e) {}
+                        callback(res);
                     } else {
+                        try { localStorage.removeItem('masjid_cache_doc_' + collection + '_' + docId); } catch(e) {}
                         callback(null);
                     }
                 },
@@ -526,6 +569,9 @@ const FirestoreService = (() => {
         const unsubscribe = query.onSnapshot(
             (snapshot) => {
                 const docs = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                if (!options.where && !options.limit) {
+                    try { localStorage.setItem('masjid_cache_col_' + collection, JSON.stringify(docs)); } catch(e) {}
+                }
                 callback(docs);
             },
             (error) => {

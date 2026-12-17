@@ -766,8 +766,16 @@
             slides.push(createClosingSlide(null));
         }
 
+        const prevIndex = state.currentSlideIndex;
+        const prevLen = state.slides.length;
         state.slides = slides;
         if (state.currentSlideIndex >= state.slides.length) { state.currentSlideIndex = 0; }
+        // Pertahankan posisi slide saat ini jika reload (bukan load pertama) agar tidak flash ke slide 0
+        if (prevLen > 0 && prevIndex < slides.length) {
+            state.currentSlideIndex = prevIndex;
+        } else if (state.currentSlideIndex >= state.slides.length) {
+            state.currentSlideIndex = 0;
+        }
         renderCurrentSlide();
         renderSlideIndicators();
     }
@@ -1363,6 +1371,14 @@
 
         const slide = state.slides[state.currentSlideIndex];
         DOM.slideContent.innerHTML = slide.html;
+        // Fade out dulu agar tidak terlihat flash saat konten slide diganti
+        DOM.slideContent.style.transition = 'opacity 0.25s ease';
+        DOM.slideContent.style.opacity = '0';
+        setTimeout(() => {
+            if (!DOM.slideContent) return;
+            DOM.slideContent.innerHTML = slide.html;
+            DOM.slideContent.style.opacity = '1';
+        }, 120);
 
         // Update Dots
         if (DOM.slideIndicators) {
@@ -1439,6 +1455,7 @@
             if (data) {
                 console.info('[Display] Realtime update dari Cloud: settings/prayerConfig');
                 PrayerTimesService.setConfig(data);
+                PrayerTimesService.clearCache(); // paksa fetch ulang waktu sholat terbaru
                 if (data.timezoneLabel || data.timezone) {
                     const currentTz = (state.settings && state.settings.timezone) || 'Asia/Jakarta';
                     const currentTzLabel = (state.settings && state.settings.timezoneLabel) || 'WIB (TANGERANG SELATAN)';
@@ -1453,6 +1470,13 @@
                 }
                 loadPrayerTimes();
             }
+        });
+
+        // 3b. Sinkronisasi Override Waktu Sholat Manual Realtime
+        FirestoreService.listenDocument('settings', 'prayerOverrides', () => {
+            console.info('[Display] Realtime update dari Cloud: settings/prayerOverrides');
+            PrayerTimesService.clearCache();
+            loadPrayerTimes();
         });
 
         // 4. Sinkronisasi Sholat Tarawih Realtime

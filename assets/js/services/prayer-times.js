@@ -42,9 +42,24 @@ const PrayerTimesService = (() => {
     let _lastFetchDate = null;
     let _isFetching = false;
 
+    function getConfigHash(cfg) {
+        const c = cfg || _config;
+        return `${c.latitude}_${c.longitude}_${c.method}_${c.timezone}`;
+    }
+
+    function clearCache() {
+        _todayTimes = null;
+        _lastFetchDate = null;
+        try { localStorage.removeItem(CACHE_KEY); } catch (e) { }
+    }
+
     function setConfig(config) {
         if (config) {
-            _config = { ...DEFAULT_CONFIG, ...config };
+            const nextConfig = { ...DEFAULT_CONFIG, ...config };
+            if (getConfigHash(nextConfig) !== getConfigHash(_config)) {
+                clearCache();
+            }
+            _config = nextConfig;
         }
     }
 
@@ -112,13 +127,21 @@ const PrayerTimesService = (() => {
      */
     async function getManualOverrides() {
         try {
-            if (window.FirestoreService) {
+            if (window.FirestoreService && window.FirestoreService.isOnline && window.FirestoreService.isOnline()) {
                 const overrides = await window.FirestoreService.getDocument('settings', 'prayerOverrides');
-                if (overrides && overrides.enabled && overrides.times) {
-                    return overrides.times;
+                if (overrides !== undefined && overrides !== null) {
+                    try { localStorage.setItem('masjid_prayer_overrides', JSON.stringify(overrides)); } catch (e) { }
+                    if (overrides.enabled && overrides.times) {
+                        return overrides.times;
+                    }
+                    // Cloud secara eksplisit menonaktifkan override manual -> ikuti jadwal otomatis!
+                    return null;
                 }
+                // Cloud belum punya dokumen override sama sekali
+                try { localStorage.removeItem('masjid_prayer_overrides'); } catch (e) { }
+                return null;
             }
-        } catch (e) {}
+        } catch (e) { }
 
         try {
             const local = localStorage.getItem('masjid_prayer_overrides');
@@ -128,7 +151,7 @@ const PrayerTimesService = (() => {
                     return parsed.times;
                 }
             }
-        } catch (e) {}
+        } catch (e) { }
 
         return null;
     }
@@ -141,10 +164,11 @@ const PrayerTimesService = (() => {
             const cached = localStorage.getItem(CACHE_KEY);
             if (!cached) return null;
             const data = JSON.parse(cached);
-            if (data.date === dateStr && (Date.now() - data.timestamp) < CACHE_DURATION) {
+            const sameConfig = !data.configHash || data.configHash === getConfigHash(_config);
+            if (data.date === dateStr && sameConfig && (Date.now() - data.timestamp) < CACHE_DURATION) {
                 return data.times;
             }
-        } catch (e) {}
+        } catch (e) { }
         return null;
     }
 
@@ -152,10 +176,11 @@ const PrayerTimesService = (() => {
         try {
             localStorage.setItem(CACHE_KEY, JSON.stringify({
                 date: dateStr,
+                configHash: getConfigHash(_config),
                 times: times,
                 timestamp: Date.now()
             }));
-        } catch (e) {}
+        } catch (e) { }
     }
 
     /**
@@ -252,7 +277,7 @@ const PrayerTimesService = (() => {
                 const cfg = await window.FirestoreService.getDocument('settings', 'prayerConfig');
                 if (cfg) setConfig(cfg);
             }
-        } catch(e) {}
+        } catch (e) { }
 
         const baseTimes = await getTodayTimes();
         const overrides = await getManualOverrides();
@@ -380,6 +405,7 @@ const PrayerTimesService = (() => {
     return {
         setConfig,
         getConfig,
+        clearCache,
         getNowTime,
         getTodayTimes,
         getTimesWithOverrides,

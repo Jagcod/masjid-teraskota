@@ -1,5 +1,6 @@
 // Service Worker for Admin Masjid Teraskota PWA (WebAPK)
 const CACHE_NAME = 'admin-teraskota-v2';
+const CACHE_NAME = 'admin-teraskota-v3';
 const STATIC_ASSETS = [
     '/admin',
     '/admin/manifest.json',

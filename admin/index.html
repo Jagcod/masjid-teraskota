@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id" dir="ltr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,10 +11,11 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="../assets/css/admin.css?v=20261116_04">
+    <link rel="stylesheet" href="../assets/css/admin.css?v=20261126_01">
 
     <!-- PWA / WebAPK Settings -->
     <meta name="theme-color" content="#0b131e">
@@ -27,23 +29,27 @@
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
 </head>
+
 <body class="admin-body">
     <!-- ===== LOGIN SCREEN ===== -->
     <div id="login-screen" class="login-screen">
         <div class="login-card">
             <div class="login-header">
-                <img src="../assets/images/logo-masjid.png" alt="Logo" class="login-logo" onerror="this.src='../assets/images/logo-masjid.svg'">
+                <img src="../assets/images/logo-masjid.png" alt="Logo" class="login-logo"
+                    onerror="this.src='../assets/images/logo-masjid.svg'">
                 <h1>Masjid Teraskota</h1>
                 <p>Panel Admin Display TV</p>
             </div>
             <form id="login-form" class="login-form" autocomplete="on">
                 <div class="form-group">
                     <label for="login-email">Email</label>
-                    <input type="email" id="login-email" name="email" placeholder="admin@masjidteraskota.id" required autocomplete="email">
+                    <input type="email" id="login-email" name="email" placeholder="admin@masjidteraskota.id" required
+                        autocomplete="email">
                 </div>
                 <div class="form-group">
                     <label for="login-password">Password</label>
-                    <input type="password" id="login-password" name="password" placeholder="••••••••" required autocomplete="current-password">
+                    <input type="password" id="login-password" name="password" placeholder="••••••••" required
+                        autocomplete="current-password">
                 </div>
                 <div id="login-error" class="form-error hidden"></div>
                 <button type="submit" id="login-btn" class="btn btn-primary btn-block">
@@ -57,7 +63,8 @@
             <button type="button" id="demo-login-btn" class="btn btn-demo btn-block" onclick="AdminApp.loginDemo()">
                 🚀 Masuk Langsung (Mode Admin)
             </button>
-            <button type="button" id="pwa-install-btn" class="btn btn-secondary btn-block" style="margin-top:10px; background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.45); color:#38bdf8; font-weight:700; display:flex; align-items:center; justify-content:center; gap:8px;">
+            <button type="button" id="pwa-install-btn" class="btn btn-secondary btn-block"
+                style="margin-top:10px; background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.45); color:#38bdf8; font-weight:700; display:flex; align-items:center; justify-content:center; gap:8px;">
                 📲 Pasang Aplikasi di HP (Install App)
             </button>
             <div class="login-footer">
@@ -71,64 +78,104 @@
         <!-- Sidebar -->
         <aside id="admin-sidebar" class="admin-sidebar">
             <div class="sidebar-header">
-                <img src="../assets/images/logo-masjid.png" alt="Logo" class="sidebar-logo" onerror="this.src='../assets/images/logo-masjid.svg'">
+                <img src="../assets/images/logo-masjid.png" alt="Logo" class="sidebar-logo"
+                    onerror="this.src='../assets/images/logo-masjid.svg'">
                 <span class="sidebar-title">Admin Panel</span>
                 <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle sidebar">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                        <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" />
+                    </svg>
                 </button>
             </div>
             <nav class="sidebar-nav">
                 <a href="#dashboard" class="nav-item active" data-page="dashboard">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                        <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" />
+                    </svg>
                     <span>Dashboard Utama</span>
                 </a>
                 <a href="#settings" class="nav-item" data-page="settings">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                        <path
+                            d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" />
+                    </svg>
                     <span>Identitas Masjid</span>
                 </a>
                 <a href="#background" class="nav-item" data-page="background">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5.04-6.71l-2.75 3.54-1.96-2.36L6.5 17h11l-3.54-4.71z"/></svg>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                        <path
+                            d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5.04-6.71l-2.75 3.54-1.96-2.36L6.5 17h11l-3.54-4.71z" />
+                    </svg>
                     <span>Background TV</span>
                 </a>
                 <a href="#prayer" class="nav-item" data-page="prayer">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                        <path
+                            d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z" />
+                    </svg>
                     <span>Jam &amp; Jadwal Sholat</span>
                 </a>
                 <a href="#activities" class="nav-item" data-page="activities">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM9 10H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2z"/></svg>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                        <path
+                            d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM9 10H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2z" />
+                    </svg>
                     <span>Kegiatan &amp; Poster</span>
                 </a>
                 <a href="#kajian" class="nav-item" data-page="kajian">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                        <path
+                            d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z" />
+                    </svg>
                     <span>Kajian Rutin</span>
                 </a>
                 <a href="#announcements" class="nav-item" data-page="announcements">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 9h-2V5h2v6zm0 4h-2v-2h2v2z"/></svg>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                        <path
+                            d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 9h-2V5h2v6zm0 4h-2v-2h2v2z" />
+                    </svg>
                     <span>Pengumuman DKM</span>
                 </a>
                 <a href="#friday" class="nav-item" data-page="friday">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                        <path
+                            d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                    </svg>
                     <span>Petugas Salat Jumat</span>
                 </a>
                 <a href="#tarawih" class="nav-item" data-page="tarawih">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12.3 2a10 10 0 0 0-1.9 20 10 10 0 0 0 8.6-4.9c.3-.5 0-1.1-.5-1.3-.5-.2-1.1 0-1.3.5A8 8 0 1 1 11.2 4c.5-.1.9-.6.8-1.1s-.6-.9-1.1-.9h1.4z"/></svg>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                        <path
+                            d="M12.3 2a10 10 0 0 0-1.9 20 10 10 0 0 0 8.6-4.9c.3-.5 0-1.1-.5-1.3-.5-.2-1.1 0-1.3.5A8 8 0 1 1 11.2 4c.5-.1.9-.6.8-1.1s-.6-.9-1.1-.9h1.4z" />
+                    </svg>
                     <span>Jadwal Tarawih Ramadhan</span>
                 </a>
                 <a href="#finance" class="nav-item" data-page="finance">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                        <path
+                            d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z" />
+                    </svg>
                     <span>Laporan Kas &amp; Keuangan</span>
                 </a>
                 <a href="#qris" class="nav-item" data-page="qris">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M3 11h8V3H3v8zm2-6h4v4H5V5zM3 21h8v-8H3v8zm2-6h4v4H5v-4zM13 3v8h8V3h-8zm6 6h-4V5h4v4zM13 13h2v2h-2zM15 15h2v2h-2zM13 17h2v2h-2zM17 13h2v2h-2zM19 15h2v2h-2zM17 17h2v2h-2zM15 19h2v2h-2zM19 19h2v2h-2z"/></svg>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                        <path
+                            d="M3 11h8V3H3v8zm2-6h4v4H5V5zM3 21h8v-8H3v8zm2-6h4v4H5v-4zM13 3v8h8V3h-8zm6 6h-4V5h4v4zM13 13h2v2h-2zM15 15h2v2h-2zM13 17h2v2h-2zM17 13h2v2h-2zM19 15h2v2h-2zM17 17h2v2h-2zM15 19h2v2h-2zM19 19h2v2h-2z" />
+                    </svg>
                     <span>Infaq QRIS Digital</span>
                 </a>
                 <a href="#slideContent" class="nav-item" data-page="slideContent">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9H9V9h10v2zm-4 4H9v-2h6v2zm4-8H9V5h10v2z"/>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                        <path
+                            d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9H9V9h10v2zm-4 4H9v-2h6v2zm4-8H9V5h10v2z" />
                     </svg>
                     <span>Konten Slide Display</span>
                 </a>
                 <a href="#preview" class="nav-item" data-page="preview">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                        <path
+                            d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" />
+                    </svg>
                     <span>Pratinjau Display TV</span>
                 </a>
             </nav>
@@ -145,7 +192,9 @@
             <!-- Top Bar -->
             <header class="admin-topbar">
                 <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Menu">
-                    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                        <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" />
+                    </svg>
                 </button>
                 <h2 id="page-title" class="page-title">Dashboard</h2>
                 <div class="topbar-actions">
@@ -166,7 +215,10 @@
                     <div class="dashboard-grid">
                         <div class="dash-card">
                             <div class="dash-card-icon" style="background:rgba(76,175,80,0.1);color:#4caf50">
-                                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>
+                                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                                    <path
+                                        d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z" />
+                                </svg>
                             </div>
                             <div class="dash-card-info">
                                 <span class="dash-card-value" id="dash-kajian-count">0</span>
@@ -175,7 +227,10 @@
                         </div>
                         <div class="dash-card">
                             <div class="dash-card-icon" style="background:rgba(33,150,243,0.1);color:#2196f3">
-                                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+                                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                                    <path
+                                        d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z" />
+                                </svg>
                             </div>
                             <div class="dash-card-info">
                                 <span class="dash-card-value" id="dash-activity-count">0</span>
@@ -184,7 +239,10 @@
                         </div>
                         <div class="dash-card">
                             <div class="dash-card-icon" style="background:rgba(255,152,0,0.1);color:#ff9800">
-                                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 9h-2V5h2v6zm0 4h-2v-2h2v2z"/></svg>
+                                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                                    <path
+                                        d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 9h-2V5h2v6zm0 4h-2v-2h2v2z" />
+                                </svg>
                             </div>
                             <div class="dash-card-info">
                                 <span class="dash-card-value" id="dash-announcement-count">0</span>
@@ -193,7 +251,10 @@
                         </div>
                         <div class="dash-card">
                             <div class="dash-card-icon" style="background:rgba(201,168,76,0.1);color:#c9a84c">
-                                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 1.99-.9 1.99-2L23 5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z"/></svg>
+                                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                                    <path
+                                        d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 1.99-.9 1.99-2L23 5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z" />
+                                </svg>
                             </div>
                             <div class="dash-card-info">
                                 <span class="dash-card-value" id="dash-status">Online</span>
@@ -208,59 +269,77 @@
                             <div>
                                 <h3 style="display:flex; align-items:center; gap:8px;">
                                     <span>⚡ Pusat Kontrol Cepat DKM</span>
-                                    <span class="badge badge-active" style="font-size:0.75rem;">Langsung Aktif di TV</span>
+                                    <span class="badge badge-active" style="font-size:0.75rem;">Langsung Aktif di
+                                        TV</span>
                                 </h3>
-                                
+
                             </div>
                             <div style="display:flex; gap:8px;">
-                                <button type="button" class="btn btn-outline btn-sm" id="btn-sync-tv" title="Kirim sinyal refresh ke layar TV">
+                                <button type="button" class="btn btn-outline btn-sm" id="btn-sync-tv"
+                                    title="Kirim sinyal refresh ke layar TV">
                                     🔄 Refresh TV
                                 </button>
-                                <a href="../index.html" target="_blank" class="btn btn-primary btn-sm" style="text-decoration:none;">
+                                <a href="../index.html" target="_blank" class="btn btn-primary btn-sm"
+                                    style="text-decoration:none;">
                                     📺 Buka Layar TV
                                 </a>
                             </div>
                         </div>
 
                         <!-- 3 Kotak Kontrol Utama -->
-                        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px; margin-top:14px;">
-                            
+                        <div
+                            style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px; margin-top:14px;">
+
                             <!-- 1. Quick Running Text -->
-                            <div style="background:rgba(255,255,255,0.03); border:1px solid var(--admin-border); border-radius:12px; padding:14px; display:flex; flex-direction:column; justify-content:space-between;">
+                            <div
+                                style="background:rgba(255,255,255,0.03); border:1px solid var(--admin-border); border-radius:12px; padding:14px; display:flex; flex-direction:column; justify-content:space-between;">
                                 <div>
-                                    <label style="font-weight:700; color:#facc15; font-size:0.85rem; margin-bottom:6px; display:flex; align-items:center; gap:6px;">
+                                    <label
+                                        style="font-weight:700; color:#facc15; font-size:0.85rem; margin-bottom:6px; display:flex; align-items:center; gap:6px;">
                                         <span>📢 Teks Berjalan di TV (Running Text)</span>
                                     </label>
-                                    <textarea id="quick-running-text" class="form-control" rows="2" placeholder="Ketik warta atau imbauan jamaah di sini..." style="resize:vertical; font-size:0.88rem; width:100%;"></textarea>
-                                    
+                                    <textarea id="quick-running-text" class="form-control" rows="2"
+                                        placeholder="Ketik warta atau imbauan jamaah di sini..."
+                                        style="resize:vertical; font-size:0.88rem; width:100%;"></textarea>
+
                                 </div>
-                                <button type="button" class="btn btn-primary btn-sm" id="btn-save-quick-ticker" style="margin-top:10px; width:100%;">
+                                <button type="button" class="btn btn-primary btn-sm" id="btn-save-quick-ticker"
+                                    style="margin-top:10px; width:100%;">
                                     💾 Simpan Running Text
                                 </button>
                             </div>
 
                             <!-- 2. Quick Saldo Kas -->
-                            <div style="background:rgba(255,255,255,0.03); border:1px solid var(--admin-border); border-radius:12px; padding:14px; display:flex; flex-direction:column; justify-content:space-between;">
+                            <div
+                                style="background:rgba(255,255,255,0.03); border:1px solid var(--admin-border); border-radius:12px; padding:14px; display:flex; flex-direction:column; justify-content:space-between;">
                                 <div>
-                                    <label style="font-weight:700; color:#34d399; font-size:0.85rem; margin-bottom:6px; display:flex; align-items:center; gap:6px;">
+                                    <label
+                                        style="font-weight:700; color:#34d399; font-size:0.85rem; margin-bottom:6px; display:flex; align-items:center; gap:6px;">
                                         <span>💰 Saldo Kas Masjid Terkini</span>
                                     </label>
                                     <div style="position:relative;">
-                                        <span style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--text-muted); font-weight:700;">Rp</span>
-                                        <input type="number" id="quick-saldo-kas" class="form-control" placeholder="0" style="padding-left:42px; font-weight:700; font-size:1.05rem;">
+                                        <span
+                                            style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--text-muted); font-weight:700;">Rp</span>
+                                        <input type="number" id="quick-saldo-kas" class="form-control" placeholder="0"
+                                            style="padding-left:42px; font-weight:700; font-size:1.05rem;">
                                     </div>
-                                    <small style="color:var(--text-muted); font-size:0.75rem; display:block; margin-top:4px;">Saldo ini langsung tampil di slide Transparansi Kas.</small>
+                                    <small
+                                        style="color:var(--text-muted); font-size:0.75rem; display:block; margin-top:4px;">Saldo
+                                        ini langsung tampil di slide Transparansi Kas.</small>
                                 </div>
-                                <button type="button" class="btn btn-primary btn-sm" id="btn-save-quick-saldo" style="margin-top:10px; width:100%;">
+                                <button type="button" class="btn btn-primary btn-sm" id="btn-save-quick-saldo"
+                                    style="margin-top:10px; width:100%;">
                                     💾 Update Saldo Kas
                                 </button>
                             </div>
 
                             <!-- 3. Saklar Mode Sholat Berjamaah (Luruskan Shaf) -->
-                            <div style="background:rgba(239,68,68,0.06); border:1px solid rgba(239,68,68,0.3); border-radius:12px; padding:14px; display:flex; flex-direction:column; justify-content:space-between;">
+                            <div
+                                style="background:rgba(239,68,68,0.06); border:1px solid rgba(239,68,68,0.3); border-radius:12px; padding:14px; display:flex; flex-direction:column; justify-content:space-between;">
                                 <div>
                                     <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-                                        <label style="font-weight:700; color:#f87171; font-size:0.85rem; margin-bottom:6px; display:flex; align-items:center; gap:6px;">
+                                        <label
+                                            style="font-weight:700; color:#f87171; font-size:0.85rem; margin-bottom:6px; display:flex; align-items:center; gap:6px;">
                                             <span>📿 Mode Sholat (Luruskan Shaf)</span>
                                         </label>
                                         <label class="switch">
@@ -268,30 +347,40 @@
                                             <span class="switch-slider"></span>
                                         </label>
                                     </div>
-                                    <p style="font-size:0.8rem; color:#cbd5e1; line-height:1.4; margin:4px 0 0 0;" id="quick-sholat-desc">
-                                        Aktifkan saklar ini saat sholat berjamaah dimulai. Layar TV akan otomatis hening &amp; menampilkan instruksi meluruskan shaf.
+                                    <p style="font-size:0.8rem; color:#cbd5e1; line-height:1.4; margin:4px 0 0 0;"
+                                        id="quick-sholat-desc">
+                                        Aktifkan saklar ini saat sholat berjamaah dimulai. Layar TV akan otomatis hening
+                                        &amp; menampilkan instruksi meluruskan shaf.
                                     </p>
                                 </div>
-                                <div style="margin-top:10px; font-size:0.75rem; color:#fca5a5; font-weight:600;" id="quick-sholat-status">
+                                <div style="margin-top:10px; font-size:0.75rem; color:#fca5a5; font-weight:600;"
+                                    id="quick-sholat-status">
                                     Status: Normal (Slide Berjalan)
                                 </div>
                             </div>
                         </div>
 
                         <!-- Baris Tombol Tambah Konten Cepat & Backup -->
-                        <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--admin-border); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+                        <div
+                            style="margin-top:16px; padding-top:14px; border-top:1px solid var(--admin-border); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
                             <div style="display:flex; flex-wrap:wrap; gap:8px;">
-                                <button class="btn btn-outline btn-sm" onclick="AdminApp.showModal('kajian')">+ Kajian</button>
-                                <button class="btn btn-outline btn-sm" onclick="AdminApp.showModal('activities')">+ Kegiatan &amp; Poster</button>
-                                <button class="btn btn-outline btn-sm" onclick="AdminApp.showModal('announcements')">+ Pengumuman</button>
-                                <button class="btn btn-outline btn-sm" onclick="AdminApp.showModal('friday')">+ Petugas Jumat</button>
+                                <button class="btn btn-outline btn-sm" onclick="AdminApp.showModal('kajian')">+
+                                    Kajian</button>
+                                <button class="btn btn-outline btn-sm" onclick="AdminApp.showModal('activities')">+
+                                    Kegiatan &amp; Poster</button>
+                                <button class="btn btn-outline btn-sm" onclick="AdminApp.showModal('announcements')">+
+                                    Pengumuman</button>
+                                <button class="btn btn-outline btn-sm" onclick="AdminApp.showModal('friday')">+ Petugas
+                                    Jumat</button>
                             </div>
                             <div style="display:flex; gap:8px;">
-                                <button type="button" class="btn btn-outline btn-sm" id="btn-backup-data" title="Download backup seluruh data masjid ke file JSON">
+                                <button type="button" class="btn btn-outline btn-sm" id="btn-backup-data"
+                                    title="Download backup seluruh data masjid ke file JSON">
                                     📥 Backup JSON
                                 </button>
                                 <input type="file" id="input-restore-file" accept=".json" style="display:none;">
-                                <button type="button" class="btn btn-outline btn-sm" id="btn-restore-data" title="Pulihkan data masjid dari file backup JSON">
+                                <button type="button" class="btn btn-outline btn-sm" id="btn-restore-data"
+                                    title="Pulihkan data masjid dari file backup JSON">
                                     📤 Restore
                                 </button>
                             </div>
@@ -320,17 +409,24 @@
                                 <div class="file-upload-area" id="logo-upload-area">
                                     <input type="file" id="setting-logo-file" accept="image/*" class="file-input">
                                     <div class="file-upload-placeholder" id="logo-upload-placeholder">
-                                        <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" opacity="0.4"><path d="M19 7v2.99s-1.99.01-2 0V7h-3s.01-1.99 0-2h3V2h2v3h3v2h-3zm-3 4V8h-3V5H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-8h-3zM5 19l3-4 2 3 3-4 4 5H5z"/></svg>
+                                        <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"
+                                            opacity="0.4">
+                                            <path
+                                                d="M19 7v2.99s-1.99.01-2 0V7h-3s.01-1.99 0-2h3V2h2v3h3v2h-3zm-3 4V8h-3V5H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-8h-3zM5 19l3-4 2 3 3-4 4 5H5z" />
+                                        </svg>
                                         <p>Klik atau drag file logo masjid ke sini</p>
-                                        <p class="file-hint">Format: PNG, JPG, WebP, SVG (Disarankan format PNG transparan)</p>
+                                        <p class="file-hint">Format: PNG, JPG, WebP, SVG (Disarankan format PNG
+                                            transparan)</p>
                                     </div>
                                     <img id="setting-logo-preview" class="file-preview hidden" alt="Pratinjau Logo">
                                 </div>
-                                <input type="url" id="setting-logo-url" placeholder="Atau masukkan tautan URL logo online..." style="margin-top:8px;">
+                                <input type="url" id="setting-logo-url"
+                                    placeholder="Atau masukkan tautan URL logo online..." style="margin-top:8px;">
                             </div>
                             <div class="form-group">
                                 <label for="setting-address">Alamat</label>
-                                <input type="text" id="setting-address" placeholder="Perumahan Teraskota, Tangerang Selatan">
+                                <input type="text" id="setting-address"
+                                    placeholder="Perumahan Teraskota, Tangerang Selatan">
                             </div>
                             <div class="form-group">
                                 <label for="setting-phone">Telepon</label>
@@ -342,7 +438,8 @@
                             </div>
                             <div class="form-group">
                                 <label for="setting-running-text">Running Text (teks berjalan di bawah TV)</label>
-                                <textarea id="setting-running-text" rows="2" placeholder="Pisahkan teks dengan tanda •"></textarea>
+                                <textarea id="setting-running-text" rows="2"
+                                    placeholder="Pisahkan teks dengan tanda •"></textarea>
                             </div>
                             <div class="form-row">
                                 <div class="form-group">
@@ -373,7 +470,7 @@
                         <div class="section-header">
                             <div>
                                 <h3>Background Layar Display TV</h3>
-                                
+
                             </div>
                             <a href="../index.html" target="_blank" class="btn btn-outline btn-sm">Buka Display TV ↗</a>
                         </div>
@@ -387,7 +484,9 @@
                                         <input type="radio" name="bg-type" value="default" checked>
                                         <div class="bg-type-box">
                                             <span class="bg-type-icon">
-                                                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12.3 2a10 10 0 0 0-1.9 19.8 10 10 0 1 1 1.9-19.8z"/></svg>
+                                                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                                                    <path d="M12.3 2a10 10 0 0 0-1.9 19.8 10 10 0 1 1 1.9-19.8z" />
+                                                </svg>
                                             </span>
                                             <span class="bg-type-title">Default Gelap</span>
                                             <span class="bg-type-sub">Modern Islamic Mesh</span>
@@ -397,7 +496,10 @@
                                         <input type="radio" name="bg-type" value="image">
                                         <div class="bg-type-box">
                                             <span class="bg-type-icon">
-                                                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+                                                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                                                    <path
+                                                        d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z" />
+                                                </svg>
                                             </span>
                                             <span class="bg-type-title">Gambar Bebas</span>
                                             <span class="bg-type-sub">JPG, PNG, WebP, GIF</span>
@@ -407,7 +509,10 @@
                                         <input type="radio" name="bg-type" value="video">
                                         <div class="bg-type-box">
                                             <span class="bg-type-icon">
-                                                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z"/></svg>
+                                                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                                                    <path
+                                                        d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z" />
+                                                </svg>
                                             </span>
                                             <span class="bg-type-title">Video Bergerak</span>
                                             <span class="bg-type-sub">MP4, WebM (Loop)</span>
@@ -417,7 +522,10 @@
                                         <input type="radio" name="bg-type" value="gradient">
                                         <div class="bg-type-box">
                                             <span class="bg-type-icon">
-                                                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 18.23a1 1 0 0 0 1.41 1.41l.62-.62C7.93 20.26 9.88 21 12 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 16c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
+                                                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                                                    <path
+                                                        d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 18.23a1 1 0 0 0 1.41 1.41l.62-.62C7.93 20.26 9.88 21 12 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 16c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z" />
+                                                </svg>
                                             </span>
                                             <span class="bg-type-title">Gradien / Warna</span>
                                             <span class="bg-type-sub">CSS Gradient Halus</span>
@@ -430,11 +538,17 @@
                             <div class="form-group" id="group-bg-file">
                                 <label>Unggah File Media (Gambar atau Video)</label>
                                 <div class="file-upload-area" id="bg-upload-dropzone">
-                                    <input type="file" id="bg-file-input" accept="image/*,video/mp4,video/webm" class="file-input">
+                                    <input type="file" id="bg-file-input" accept="image/*,video/mp4,video/webm"
+                                        class="file-input">
                                     <div class="file-upload-placeholder" id="bg-file-placeholder">
-                                        <svg viewBox="0 0 24 24" width="36" height="36" fill="currentColor" opacity="0.4"><path d="M19 7v2.99s-1.99.01-2 0V7h-3s.01-1.99 0-2h3V2h2v3h3v2h-3zm-3 4V8h-3V5H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-8h-3zM5 19l3-4 2 3 3-4 4 5H5z"/></svg>
+                                        <svg viewBox="0 0 24 24" width="36" height="36" fill="currentColor"
+                                            opacity="0.4">
+                                            <path
+                                                d="M19 7v2.99s-1.99.01-2 0V7h-3s.01-1.99 0-2h3V2h2v3h3v2h-3zm-3 4V8h-3V5H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-8h-3zM5 19l3-4 2 3 3-4 4 5H5z" />
+                                        </svg>
                                         <p><strong>Klik atau Seret file gambar/video ke sini</strong></p>
-                                        <p class="file-hint">Format Gambar: JPG, PNG, WebP, GIF, SVG • Format Video: MP4, WebM</p>
+                                        <p class="file-hint">Format Gambar: JPG, PNG, WebP, GIF, SVG • Format Video:
+                                            MP4, WebM</p>
                                     </div>
                                     <div id="bg-file-info" class="file-info-badge hidden"></div>
                                 </div>
@@ -442,55 +556,76 @@
 
                             <!-- URL Input (Direct Link) -->
                             <div class="form-group" id="group-bg-url">
-                                <label for="bg-url-input">Atau Masukkan URL Langsung (Link Gambar / Video Online)</label>
-                                <input type="url" id="bg-url-input" placeholder="https://images.unsplash.com/... atau link direct mp4">
-                                <small class="field-hint">Mendukung link gambar Unsplash, link CDN masjid, atau direct link file MP4.</small>
+                                <label for="bg-url-input">Atau Masukkan URL Langsung (Link Gambar / Video
+                                    Online)</label>
+                                <input type="url" id="bg-url-input"
+                                    placeholder="https://images.unsplash.com/... atau link direct mp4">
+                                <small class="field-hint">Mendukung link gambar Unsplash, link CDN masjid, atau direct
+                                    link file MP4.</small>
                             </div>
 
                             <!-- Fit Mode Selector (Tanpa Terpotong vs Cover) -->
                             <div class="form-group">
                                 <label>Mode Tampilan Gambar / Media Background</label>
                                 <div style="display:flex; gap:12px; margin-top:8px; flex-wrap:wrap;">
-                                    <label class="toggle-label" style="background:rgba(255,255,255,0.05); padding:10px 16px; border-radius:10px; border:1px solid rgba(255,255,255,0.12); cursor:pointer;">
+                                    <label class="toggle-label"
+                                        style="background:rgba(255,255,255,0.05); padding:10px 16px; border-radius:10px; border:1px solid rgba(255,255,255,0.12); cursor:pointer;">
                                         <input type="radio" name="bg-fit-mode" value="contain" checked>
-                                        <span style="font-weight:700; margin-left:8px;">Utuh Tanpa Terpotong (Dengan Efek Latar Blur) [Rekomendasi TV]</span>
+                                        <span style="font-weight:700; margin-left:8px;">Utuh Tanpa Terpotong (Dengan
+                                            Efek Latar Blur) [Rekomendasi TV]</span>
                                     </label>
-                                    <label class="toggle-label" style="background:rgba(255,255,255,0.05); padding:10px 16px; border-radius:10px; border:1px solid rgba(255,255,255,0.12); cursor:pointer;">
+                                    <label class="toggle-label"
+                                        style="background:rgba(255,255,255,0.05); padding:10px 16px; border-radius:10px; border:1px solid rgba(255,255,255,0.12); cursor:pointer;">
                                         <input type="radio" name="bg-fit-mode" value="cover">
                                         <span style="font-weight:700; margin-left:8px;">Penuh Layar (Cover)</span>
                                     </label>
                                 </div>
-                                <small class="field-hint">Mode "Utuh Tanpa Terpotong" memastikan gambar format apa pun tidak pernah terpotong di layar TV mana pun.</small>
+                                <small class="field-hint">Mode "Utuh Tanpa Terpotong" memastikan gambar format apa pun
+                                    tidak pernah terpotong di layar TV mana pun.</small>
                             </div>
 
                             <!-- Overlay Darkness Slider -->
                             <div class="form-group">
-                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                                    <label for="bg-opacity-slider" style="margin:0;">Tingkat Kegelapan Lapisan Overlay (Filter Tulisan)</label>
-                                    <span id="bg-opacity-val" style="color:var(--admin-primary); font-weight:800; font-size:1.1rem;">65%</span>
+                                <div
+                                    style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                                    <label for="bg-opacity-slider" style="margin:0;">Tingkat Kegelapan Lapisan Overlay
+                                        (Filter Tulisan)</label>
+                                    <span id="bg-opacity-val"
+                                        style="color:var(--admin-primary); font-weight:800; font-size:1.1rem;">65%</span>
                                 </div>
-                                <input type="range" id="bg-opacity-slider" min="0" max="90" value="65" step="5" style="width:100%;">
-                                <small class="field-hint">Lapisan gelap memastikan teks jam, hitung mundur, dan jadwal salat tetap terlihat kontras dan terbaca jelas di atas gambar/video apa pun.</small>
+                                <input type="range" id="bg-opacity-slider" min="0" max="90" value="65" step="5"
+                                    style="width:100%;">
+                                <small class="field-hint">Lapisan gelap memastikan teks jam, hitung mundur, dan jadwal
+                                    salat tetap terlihat kontras dan terbaca jelas di atas gambar/video apa pun.</small>
                             </div>
 
                             <!-- Quick Presets Gallery -->
                             <div class="form-group">
                                 <label>Preset Cepat Pilihan:</label>
                                 <div class="preset-cards-grid">
-                                    <button type="button" class="btn-preset active" data-type="default" data-url="" data-opacity="0.65">
-                                        <span class="preset-swatch" style="background: radial-gradient(circle, #132235, #0b131e);"></span>
+                                    <button type="button" class="btn-preset active" data-type="default" data-url=""
+                                        data-opacity="0.65">
+                                        <span class="preset-swatch"
+                                            style="background: radial-gradient(circle, #132235, #0b131e);"></span>
                                         <span>Default Gelap</span>
                                     </button>
-                                    <button type="button" class="btn-preset" data-type="image" data-url="https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=1920&q=80" data-opacity="0.75">
+                                    <button type="button" class="btn-preset" data-type="image"
+                                        data-url="https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=1920&q=80"
+                                        data-opacity="0.75">
                                         <span class="preset-swatch" style="background: #1e3a5f;"></span>
                                         <span>Kubah Emas Malam</span>
                                     </button>
-                                    <button type="button" class="btn-preset" data-type="image" data-url="https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1920&q=80" data-opacity="0.70">
+                                    <button type="button" class="btn-preset" data-type="image"
+                                        data-url="https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1920&q=80"
+                                        data-opacity="0.70">
                                         <span class="preset-swatch" style="background: #2a2015;"></span>
                                         <span>Masjidil Haram</span>
                                     </button>
-                                    <button type="button" class="btn-preset" data-type="gradient" data-url="linear-gradient(135deg, #064e3b 0%, #0b131e 60%, #022c22 100%)" data-opacity="0.50">
-                                        <span class="preset-swatch" style="background: linear-gradient(135deg, #064e3b, #0b131e);"></span>
+                                    <button type="button" class="btn-preset" data-type="gradient"
+                                        data-url="linear-gradient(135deg, #064e3b 0%, #0b131e 60%, #022c22 100%)"
+                                        data-opacity="0.50">
+                                        <span class="preset-swatch"
+                                            style="background: linear-gradient(135deg, #064e3b, #0b131e);"></span>
                                         <span>Emerald Islamic</span>
                                     </button>
                                 </div>
@@ -500,7 +635,8 @@
                             <div class="form-group">
                                 <label>Pratinjau Langsung Tampilan TV:</label>
                                 <div class="bg-preview-mockup" id="bg-live-preview-box">
-                                    <video id="preview-box-video" class="mockup-media hidden" autoplay muted loop playsinline></video>
+                                    <video id="preview-box-video" class="mockup-media hidden" autoplay muted loop
+                                        playsinline></video>
                                     <div id="preview-box-image" class="mockup-media"></div>
                                     <div id="preview-box-overlay" class="mockup-overlay" style="opacity:0.65;"></div>
                                     <div class="mockup-content">
@@ -516,8 +652,10 @@
                                             </div>
                                         </div>
                                         <div class="mockup-middle">
-                                            <div class="mockup-greeting">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</div>
-                                            <div class="mockup-title">Selamat Datang di <span style="color:#facc15;">Masjid Teraskota</span></div>
+                                            <div class="mockup-greeting">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ
+                                                وَبَرَكَاتُهُ</div>
+                                            <div class="mockup-title">Selamat Datang di <span
+                                                    style="color:#facc15;">Masjid Teraskota</span></div>
                                             <div class="mockup-badge">DOA MASUK MASJID</div>
                                         </div>
                                         <div class="mockup-bottom">
@@ -557,10 +695,18 @@
 
                             <div class="form-actions">
                                 <button type="submit" class="btn btn-primary" id="btn-save-bg">
-                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="vertical-align:middle;margin-right:6px;"><path d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z"/></svg>Simpan & Terapkan Background ke TV
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"
+                                        style="vertical-align:middle;margin-right:6px;">
+                                        <path
+                                            d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z" />
+                                    </svg>Simpan & Terapkan Background ke TV
                                 </button>
                                 <button type="button" class="btn btn-outline" id="btn-reset-bg">
-                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="vertical-align:middle;margin-right:6px;"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>Kembalikan ke Background Bawaan
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"
+                                        style="vertical-align:middle;margin-right:6px;">
+                                        <path
+                                            d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z" />
+                                    </svg>Kembalikan ke Background Bawaan
                                 </button>
                             </div>
                         </form>
@@ -574,12 +720,17 @@
                         <div class="section-header">
                             <div>
                                 <h3>Jam Digital &amp; Zona Waktu Daerah</h3>
-                                
+
                             </div>
-                            <div class="admin-live-clock-card" style="background:rgba(45,212,191,0.1); border:1px solid rgba(45,212,191,0.3); border-radius:12px; padding:8px 16px; text-align:center;">
-                                <div style="font-size:0.75rem; color:var(--text-muted); font-weight:700;">JAM SAAT INI</div>
-                                <div id="admin-live-clock" style="font-family:var(--font-mono); font-size:1.6rem; font-weight:800; color:#2dd4bf; letter-spacing:1px;">00:00:00</div>
-                                <div id="admin-live-tz" style="font-size:0.72rem; color:#facc15; font-weight:800;">WIB</div>
+                            <div class="admin-live-clock-card"
+                                style="background:rgba(45,212,191,0.1); border:1px solid rgba(45,212,191,0.3); border-radius:12px; padding:8px 16px; text-align:center;">
+                                <div style="font-size:0.75rem; color:var(--text-muted); font-weight:700;">JAM SAAT INI
+                                </div>
+                                <div id="admin-live-clock"
+                                    style="font-family:var(--font-mono); font-size:1.6rem; font-weight:800; color:#2dd4bf; letter-spacing:1px;">
+                                    00:00:00</div>
+                                <div id="admin-live-tz" style="font-size:0.72rem; color:#facc15; font-weight:800;">WIB
+                                </div>
                             </div>
                         </div>
 
@@ -588,19 +739,25 @@
                                 <div class="form-group">
                                     <label for="prayer-timezone-select">Pilih Zona Waktu Wilayah Masjid</label>
                                     <select id="prayer-timezone-select">
-                                        <option value="Asia/Jakarta" selected>WIB - Waktu Indonesia Barat (UTC+7: Jakarta, Jawa, Sumatera, Kalbar, Kalteng)</option>
-                                        <option value="Asia/Makassar">WITA - Waktu Indonesia Tengah (UTC+8: Bali, NTB, NTT, Sulsel, Kalsel, Kaltim, Sulut)</option>
-                                        <option value="Asia/Jayapura">WIT - Waktu Indonesia Timur (UTC+9: Maluku, Papua, Jayapura, Sorong)</option>
+                                        <option value="Asia/Jakarta" selected>WIB - Waktu Indonesia Barat (UTC+7:
+                                            Jakarta, Jawa, Sumatera, Kalbar, Kalteng)</option>
+                                        <option value="Asia/Makassar">WITA - Waktu Indonesia Tengah (UTC+8: Bali, NTB,
+                                            NTT, Sulsel, Kalsel, Kaltim, Sulut)</option>
+                                        <option value="Asia/Jayapura">WIT - Waktu Indonesia Timur (UTC+9: Maluku, Papua,
+                                            Jayapura, Sorong)</option>
                                     </select>
                                 </div>
                                 <div class="form-group">
                                     <label for="prayer-tz-label">Label Tampilan Jam di TV</label>
-                                    <input type="text" id="prayer-tz-label" value="WIB (JAKARTA)" placeholder="Contoh: WIB (JAKARTA) atau WITA (MAKASSAR)">
-                                    <small class="field-hint">Label ini ditampilkan di bawah jam digital pada layar Display TV.</small>
+                                    <input type="text" id="prayer-tz-label" value="WIB (JAKARTA)"
+                                        placeholder="Contoh: WIB (JAKARTA) atau WITA (MAKASSAR)">
+                                    <small class="field-hint">Label ini ditampilkan di bawah jam digital pada layar
+                                        Display TV.</small>
                                 </div>
                             </div>
                             <div class="form-actions">
-                                <button type="submit" class="btn btn-primary" id="btn-save-tz">Simpan Zona Waktu Jam</button>
+                                <button type="submit" class="btn btn-primary" id="btn-save-tz">Simpan Zona Waktu
+                                    Jam</button>
                             </div>
                         </form>
                     </div>
@@ -613,18 +770,30 @@
                             <label for="quick-city-select">Pilihan Cepat Kota / Kabupaten:</label>
                             <select id="quick-city-select" style="font-weight:600;">
                                 <option value="" selected>-- Pilih Kota Cepat (Otomatis Isi Koordinat) --</option>
-                                <option value="-6.3000,106.6700,Tangerang Selatan,Asia/Jakarta,WIB (TANGERANG SELATAN)">Tangerang Selatan, Banten (WIB)</option>
-                                <option value="-6.2088,106.8456,DKI Jakarta,Asia/Jakarta,WIB (JAKARTA)">DKI Jakarta (WIB)</option>
-                                <option value="-6.9175,107.6191,Bandung,Asia/Jakarta,WIB (BANDUNG)">Bandung, Jawa Barat (WIB)</option>
-                                <option value="-6.9667,110.4167,Semarang,Asia/Jakarta,WIB (SEMARANG)">Semarang, Jawa Tengah (WIB)</option>
-                                <option value="-7.7956,110.3695,Yogyakarta,Asia/Jakarta,WIB (YOGYAKARTA)">Yogyakarta, DIY (WIB)</option>
-                                <option value="-7.2575,112.7521,Surabaya,Asia/Jakarta,WIB (SURABAYA)">Surabaya, Jawa Timur (WIB)</option>
-                                <option value="3.5952,98.6722,Medan,Asia/Jakarta,WIB (MEDAN)">Medan, Sumatera Utara (WIB)</option>
-                                <option value="-2.9909,104.7566,Palembang,Asia/Jakarta,WIB (PALEMBANG)">Palembang, Sumatera Selatan (WIB)</option>
-                                <option value="-8.6705,115.2126,Denpasar,Asia/Makassar,WITA (DENPASAR)">Denpasar, Bali (WITA)</option>
-                                <option value="-5.1477,119.4327,Makassar,Asia/Makassar,WITA (MAKASSAR)">Makassar, Sulawesi Selatan (WITA)</option>
-                                <option value="-3.3194,114.5908,Banjarmasin,Asia/Makassar,WITA (BANJARMASIN)">Banjarmasin, Kalimantan Selatan (WITA)</option>
-                                <option value="-2.5337,140.7181,Jayapura,Asia/Jayapura,WIT (JAYAPURA)">Jayapura, Papua (WIT)</option>
+                                <option value="-6.3000,106.6700,Tangerang Selatan,Asia/Jakarta,WIB (TANGERANG SELATAN)">
+                                    Tangerang Selatan, Banten (WIB)</option>
+                                <option value="-6.2088,106.8456,DKI Jakarta,Asia/Jakarta,WIB (JAKARTA)">DKI Jakarta
+                                    (WIB)</option>
+                                <option value="-6.9175,107.6191,Bandung,Asia/Jakarta,WIB (BANDUNG)">Bandung, Jawa Barat
+                                    (WIB)</option>
+                                <option value="-6.9667,110.4167,Semarang,Asia/Jakarta,WIB (SEMARANG)">Semarang, Jawa
+                                    Tengah (WIB)</option>
+                                <option value="-7.7956,110.3695,Yogyakarta,Asia/Jakarta,WIB (YOGYAKARTA)">Yogyakarta,
+                                    DIY (WIB)</option>
+                                <option value="-7.2575,112.7521,Surabaya,Asia/Jakarta,WIB (SURABAYA)">Surabaya, Jawa
+                                    Timur (WIB)</option>
+                                <option value="3.5952,98.6722,Medan,Asia/Jakarta,WIB (MEDAN)">Medan, Sumatera Utara
+                                    (WIB)</option>
+                                <option value="-2.9909,104.7566,Palembang,Asia/Jakarta,WIB (PALEMBANG)">Palembang,
+                                    Sumatera Selatan (WIB)</option>
+                                <option value="-8.6705,115.2126,Denpasar,Asia/Makassar,WITA (DENPASAR)">Denpasar, Bali
+                                    (WITA)</option>
+                                <option value="-5.1477,119.4327,Makassar,Asia/Makassar,WITA (MAKASSAR)">Makassar,
+                                    Sulawesi Selatan (WITA)</option>
+                                <option value="-3.3194,114.5908,Banjarmasin,Asia/Makassar,WITA (BANJARMASIN)">
+                                    Banjarmasin, Kalimantan Selatan (WITA)</option>
+                                <option value="-2.5337,140.7181,Jayapura,Asia/Jayapura,WIT (JAYAPURA)">Jayapura, Papua
+                                    (WIT)</option>
                             </select>
                         </div>
 
@@ -655,7 +824,8 @@
                                 </div>
                             </div>
                             <div class="form-actions">
-                                <button type="submit" class="btn btn-primary" id="btn-save-prayer-config">Simpan Lokasi &amp; Jadwal Otomatis</button>
+                                <button type="submit" class="btn btn-primary" id="btn-save-prayer-config">Simpan Lokasi
+                                    &amp; Jadwal Otomatis</button>
                             </div>
                         </form>
                     </div>
@@ -666,32 +836,43 @@
 
                         <form id="form-prayer-override" class="admin-form">
                             <div class="form-group">
-                                <label class="toggle-label" style="background:rgba(255,255,255,0.06); padding:12px 18px; border-radius:12px; border:1px solid var(--gold-border); display:inline-flex; align-items:center; cursor:pointer;">
+                                <label class="toggle-label"
+                                    style="background:rgba(255,255,255,0.06); padding:12px 18px; border-radius:12px; border:1px solid var(--gold-border); display:inline-flex; align-items:center; cursor:pointer;">
                                     <input type="checkbox" id="prayer-override-enabled" style="transform:scale(1.2);">
-                                    <span style="font-weight:800; color:var(--gold); margin-left:10px;">Aktifkan Input Waktu Sholat Manual (Override)</span>
+                                    <span style="font-weight:800; color:var(--gold); margin-left:10px;">Aktifkan Input
+                                        Waktu Sholat Manual (Override)</span>
                                 </label>
                             </div>
 
                             <div id="prayer-override-fields" class="override-fields disabled">
                                 <div class="form-row">
-                                    <div class="form-group"><label>Imsak</label><input type="time" id="override-imsak" value="04:18"></div>
-                                    <div class="form-group"><label>Subuh</label><input type="time" id="override-subuh" value="04:28"></div>
+                                    <div class="form-group"><label>Imsak</label><input type="time" id="override-imsak"
+                                            value="04:18"></div>
+                                    <div class="form-group"><label>Subuh</label><input type="time" id="override-subuh"
+                                            value="04:28"></div>
                                 </div>
                                 <div class="form-row">
-                                    <div class="form-group"><label>Terbit</label><input type="time" id="override-terbit" value="05:43"></div>
-                                    <div class="form-group"><label>Duha</label><input type="time" id="override-dhuha" value="06:05"></div>
+                                    <div class="form-group"><label>Terbit</label><input type="time" id="override-terbit"
+                                            value="05:43"></div>
+                                    <div class="form-group"><label>Duha</label><input type="time" id="override-dhuha"
+                                            value="06:05"></div>
                                 </div>
                                 <div class="form-row">
-                                    <div class="form-group"><label>Zuhur</label><input type="time" id="override-dzuhur" value="11:49"></div>
-                                    <div class="form-group"><label>Asar</label><input type="time" id="override-ashar" value="15:05"></div>
+                                    <div class="form-group"><label>Zuhur</label><input type="time" id="override-dzuhur"
+                                            value="11:49"></div>
+                                    <div class="form-group"><label>Asar</label><input type="time" id="override-ashar"
+                                            value="15:05"></div>
                                 </div>
                                 <div class="form-row">
-                                    <div class="form-group"><label>Magrib</label><input type="time" id="override-maghrib" value="17:51"></div>
-                                    <div class="form-group"><label>Isya'</label><input type="time" id="override-isya" value="19:01"></div>
+                                    <div class="form-group"><label>Magrib</label><input type="time"
+                                            id="override-maghrib" value="17:51"></div>
+                                    <div class="form-group"><label>Isya'</label><input type="time" id="override-isya"
+                                            value="19:01"></div>
                                 </div>
                             </div>
                             <div class="form-actions">
-                                <button type="submit" class="btn btn-primary" id="btn-save-override">Simpan &amp; Terapkan Waktu Sholat ke TV</button>
+                                <button type="submit" class="btn btn-primary" id="btn-save-override">Simpan &amp;
+                                    Terapkan Waktu Sholat ke TV</button>
                             </div>
                         </form>
                     </div>
@@ -701,32 +882,41 @@
                         <div class="section-header">
                             <div>
                                 <h3>Pengingat Suara &amp; Hitung Mundur Iqamah</h3>
-                                
+
                             </div>
                         </div>
                         <form id="form-prayer-audio" class="admin-form">
                             <div class="form-group">
-                                <label class="toggle-label" style="background:rgba(255,255,255,0.06); padding:12px 18px; border-radius:12px; border:1px solid var(--gold-border); display:inline-flex; align-items:center; cursor:pointer;">
-                                    <input type="checkbox" id="prayer-audio-enabled" checked style="transform:scale(1.2);">
-                                    <span style="font-weight:800; color:var(--gold); margin-left:10px;">Bunyikan Nada Panggilan Sholat saat Waktu Tiba</span>
+                                <label class="toggle-label"
+                                    style="background:rgba(255,255,255,0.06); padding:12px 18px; border-radius:12px; border:1px solid var(--gold-border); display:inline-flex; align-items:center; cursor:pointer;">
+                                    <input type="checkbox" id="prayer-audio-enabled" checked
+                                        style="transform:scale(1.2);">
+                                    <span style="font-weight:800; color:var(--gold); margin-left:10px;">Bunyikan Nada
+                                        Panggilan Sholat saat Waktu Tiba</span>
                                 </label>
                             </div>
                             <div class="form-row">
                                 <div class="form-group">
                                     <label for="iqamah-wait-duration">Jeda Menuju Iqamah (Menit)</label>
                                     <input type="number" id="iqamah-wait-duration" min="1" max="30" value="10">
-                                    <small class="field-hint">Display TV akan menampilkan layar Adzan dan hitung mundur Iqamah otomatis.</small>
+                                    <small class="field-hint">Display TV akan menampilkan layar Adzan dan hitung mundur
+                                        Iqamah otomatis.</small>
                                 </div>
                                 <div class="form-group">
                                     <label>Uji Coba Nada Pengingat</label>
-                                    <button type="button" class="btn btn-outline" id="btn-test-chime" style="display:flex; align-items:center; gap:8px; margin-top:2px;">
-                                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                                    <button type="button" class="btn btn-outline" id="btn-test-chime"
+                                        style="display:flex; align-items:center; gap:8px; margin-top:2px;">
+                                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                                            <path
+                                                d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
+                                        </svg>
                                         <span>Uji Bunyi Suara Alarm Sholat</span>
                                     </button>
                                 </div>
                             </div>
                             <div class="form-actions">
-                                <button type="submit" class="btn btn-primary" id="btn-save-audio-settings">Simpan Pengaturan Audio &amp; Iqamah</button>
+                                <button type="submit" class="btn btn-primary" id="btn-save-audio-settings">Simpan
+                                    Pengaturan Audio &amp; Iqamah</button>
                             </div>
                         </form>
                     </div>
@@ -738,9 +928,10 @@
                         <div class="section-header">
                             <div>
                                 <h3>Daftar Kajian Rutin Masjid</h3>
-                                
+
                             </div>
-                            <button class="btn btn-primary btn-sm" onclick="AdminApp.showModal('kajian')">+ Tambah Kajian</button>
+                            <button class="btn btn-primary btn-sm" onclick="AdminApp.showModal('kajian')">+ Tambah
+                                Kajian</button>
                         </div>
                         <div id="kajian-list" class="data-list">
                             <p class="empty-state">Memuat data...</p>
@@ -754,9 +945,10 @@
                         <div class="section-header">
                             <div>
                                 <h3>Daftar Kegiatan &amp; Poster Acara Masjid</h3>
-                                
+
                             </div>
-                            <button class="btn btn-primary btn-sm" onclick="AdminApp.showModal('activities')">+ Tambah Kegiatan &amp; Poster</button>
+                            <button class="btn btn-primary btn-sm" onclick="AdminApp.showModal('activities')">+ Tambah
+                                Kegiatan &amp; Poster</button>
                         </div>
                         <div id="activities-list" class="data-list">
                             <p class="empty-state">Memuat data...</p>
@@ -769,7 +961,8 @@
                     <div class="section-card">
                         <div class="section-header">
                             <h3>Daftar Pengumuman</h3>
-                            <button class="btn btn-primary btn-sm" onclick="AdminApp.showModal('announcements')">+ Tambah Pengumuman</button>
+                            <button class="btn btn-primary btn-sm" onclick="AdminApp.showModal('announcements')">+
+                                Tambah Pengumuman</button>
                         </div>
                         <div id="announcements-list" class="data-list">
                             <p class="empty-state">Memuat data...</p>
@@ -782,7 +975,8 @@
                     <div class="section-card">
                         <div class="section-header">
                             <h3>Daftar Berita</h3>
-                            <button class="btn btn-primary btn-sm" onclick="AdminApp.showModal('news')">+ Tambah Berita</button>
+                            <button class="btn btn-primary btn-sm" onclick="AdminApp.showModal('news')">+ Tambah
+                                Berita</button>
                         </div>
                         <div id="news-list" class="data-list">
                             <p class="empty-state">Memuat data...</p>
@@ -795,7 +989,8 @@
                     <div class="section-card">
                         <div class="section-header">
                             <h3>Jadwal Jumat</h3>
-                            <button class="btn btn-primary btn-sm" onclick="AdminApp.showModal('friday')">+ Tambah Jadwal</button>
+                            <button class="btn btn-primary btn-sm" onclick="AdminApp.showModal('friday')">+ Tambah
+                                Jadwal</button>
                         </div>
                         <div id="friday-list" class="data-list">
                             <p class="empty-state">Memuat data...</p>
@@ -809,43 +1004,55 @@
                         <div class="section-header">
                             <div>
                                 <h3>Jadwal Sholat Tarawih &amp; Witir (30 Malam Penuh)</h3>
-                                
+
                             </div>
                             <div style="display:flex; gap:10px; align-items:center;">
-                                <button type="button" class="btn btn-outline btn-sm" id="btn-tarawih-autofill">⚡ Isi Otomatis Contoh</button>
-                                <button type="button" class="btn btn-primary btn-sm" id="btn-tarawih-save-top">💾 Simpan Jadwal</button>
+                                <button type="button" class="btn btn-outline btn-sm" id="btn-tarawih-autofill">⚡ Isi
+                                    Otomatis Contoh</button>
+                                <button type="button" class="btn btn-primary btn-sm" id="btn-tarawih-save-top">💾 Simpan
+                                    Jadwal</button>
                             </div>
                         </div>
 
                         <form id="form-tarawih" class="admin-form">
                             <!-- Toggle & Info Header -->
-                            <div style="background:rgba(250,204,21,0.08); border:1px solid rgba(250,204,21,0.25); border-radius:12px; padding:16px; margin-bottom:20px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px;">
+                            <div
+                                style="background:rgba(250,204,21,0.08); border:1px solid rgba(250,204,21,0.25); border-radius:12px; padding:16px; margin-bottom:20px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px;">
                                 <div style="display:flex; align-items:center; gap:14px;">
                                     <label class="switch">
                                         <input type="checkbox" id="tarawih-enabled">
                                         <span class="switch-slider"></span>
                                     </label>
                                     <div>
-                                        <strong style="color:#ffffff; font-size:1.05rem;" id="tarawih-status-label">Status di Layar TV: Nonaktif</strong>
-                                        <div style="color:var(--text-muted); font-size:0.85rem;">Aktifkan saat bulan Ramadhan agar muncul otomatis di Display TV.</div>
+                                        <strong style="color:#ffffff; font-size:1.05rem;"
+                                            id="tarawih-status-label">Status di Layar TV: Nonaktif</strong>
+                                        <div style="color:var(--text-muted); font-size:0.85rem;">Aktifkan saat bulan
+                                            Ramadhan agar muncul otomatis di Display TV.</div>
                                     </div>
                                 </div>
 
                                 <div style="display:flex; gap:12px; flex:1; min-width:320px; max-width:550px;">
                                     <div style="flex:2;">
-                                        <label for="tarawih-title-input" style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px; display:block;">Judul Slide di TV</label>
-                                        <input type="text" id="tarawih-title-input" class="form-control" value="Jadwal Imam &amp; Bilal Salat Tarawih" placeholder="Judul slide">
+                                        <label for="tarawih-title-input"
+                                            style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px; display:block;">Judul
+                                            Slide di TV</label>
+                                        <input type="text" id="tarawih-title-input" class="form-control"
+                                            value="Jadwal Imam &amp; Bilal Salat Tarawih" placeholder="Judul slide">
                                     </div>
                                     <div style="flex:1;">
-                                        <label for="tarawih-year-input" style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px; display:block;">Tahun Hijriah</label>
-                                        <input type="text" id="tarawih-year-input" class="form-control" value="1447 H / 2026 M" placeholder="1447 H / 2026 M">
+                                        <label for="tarawih-year-input"
+                                            style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px; display:block;">Tahun
+                                            Hijriah</label>
+                                        <input type="text" id="tarawih-year-input" class="form-control"
+                                            value="1447 H / 2026 M" placeholder="1447 H / 2026 M">
                                     </div>
                                 </div>
                             </div>
 
                             <!-- Table Editor 30 Nights -->
                             <div style="overflow-x:auto;">
-                                <table class="admin-table" style="width:100%; min-width:700px; border-collapse:collapse;">
+                                <table class="admin-table"
+                                    style="width:100%; min-width:700px; border-collapse:collapse;">
                                     <thead>
                                         <tr style="border-bottom:2px solid rgba(255,255,255,0.15); text-align:left;">
                                             <th style="width:12%; padding:10px;">Malam Ke-</th>
@@ -860,7 +1067,8 @@
                             </div>
 
                             <div class="form-actions" style="margin-top:20px; display:flex; justify-content:flex-end;">
-                                <button type="submit" class="btn btn-primary" id="btn-tarawih-save-bottom">💾 Simpan Semua Perubahan Tarawih</button>
+                                <button type="submit" class="btn btn-primary" id="btn-tarawih-save-bottom">💾 Simpan
+                                    Semua Perubahan Tarawih</button>
                             </div>
                         </form>
                     </div>
@@ -871,7 +1079,8 @@
                     <div class="section-card">
                         <div class="section-header">
                             <h3>Laporan Keuangan</h3>
-                            <button class="btn btn-primary btn-sm" onclick="AdminApp.showModal('finance')">+ Tambah Laporan</button>
+                            <button class="btn btn-primary btn-sm" onclick="AdminApp.showModal('finance')">+ Tambah
+                                Laporan</button>
                         </div>
                         <div id="finance-list" class="data-list">
                             <p class="empty-state">Memuat data...</p>
@@ -886,9 +1095,11 @@
                         <div class="section-header">
                             <div>
                                 <h3>Data QRIS Aktif di Layar TV</h3>
-                                <p style="color:#64748b; font-size:0.875rem; margin-top:2px;">QRIS yang tersimpan di database cloud dan tampil di Layar TV Display</p>
+                                <p style="color:#64748b; font-size:0.875rem; margin-top:2px;">QRIS yang tersimpan di
+                                    database cloud dan tampil di Layar TV Display</p>
                             </div>
-                            <button type="button" class="btn btn-primary btn-sm" id="btn-toggle-qris-form" onclick="AdminApp.toggleQrisForm()">+ Ganti / Perbarui QRIS</button>
+                            <button type="button" class="btn btn-primary btn-sm" id="btn-toggle-qris-form"
+                                onclick="AdminApp.toggleQrisForm()">+ Ganti / Perbarui QRIS</button>
                         </div>
                         <div id="qris-list" class="data-list">
                             <p class="empty-state">Memuat data QRIS...</p>
@@ -900,7 +1111,8 @@
                         <div class="section-header">
                             <div>
                                 <h3 id="qris-form-title">Form Unggah / Edit QRIS Infaq</h3>
-                                <p style="color:#64748b; font-size:0.875rem; margin-top:2px;">Upload gambar barcode QRIS dan atur label nama infaq</p>
+                                <p style="color:#64748b; font-size:0.875rem; margin-top:2px;">Upload gambar barcode QRIS
+                                    dan atur label nama infaq</p>
                             </div>
                         </div>
                         <form id="form-qris" class="admin-form">
@@ -913,7 +1125,11 @@
                                 <div class="file-upload-area" id="qris-upload-area">
                                     <input type="file" id="qris-file" accept="image/*" class="file-input">
                                     <div class="file-upload-placeholder" id="qris-file-placeholder">
-                                        <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" opacity="0.4"><path d="M19 7v2.99s-1.99.01-2 0V7h-3s.01-1.99 0-2h3V2h2v3h3v2h-3zm-3 4V8h-3V5H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-8h-3zM5 19l3-4 2 3 3-4 4 5H5z"/></svg>
+                                        <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"
+                                            opacity="0.4">
+                                            <path
+                                                d="M19 7v2.99s-1.99.01-2 0V7h-3s.01-1.99 0-2h3V2h2v3h3v2h-3zm-3 4V8h-3V5H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-8h-3zM5 19l3-4 2 3 3-4 4 5H5z" />
+                                        </svg>
                                         <p>Klik atau drag gambar QRIS ke sini</p>
                                         <p class="file-hint">Format: JPG, PNG. Otomatis dikompres &amp; dioptimasi</p>
                                     </div>
@@ -927,8 +1143,10 @@
                                 </label>
                             </div>
                             <div class="form-actions" style="display:flex; gap:10px;">
-                                <button type="submit" class="btn btn-primary" id="btn-save-qris">💾 Simpan QRIS ke Cloud &amp; TV</button>
-                                <button type="button" class="btn btn-outline" id="btn-cancel-qris-edit" style="display:none;" onclick="AdminApp.cancelQrisEdit()">Batal</button>
+                                <button type="submit" class="btn btn-primary" id="btn-save-qris">💾 Simpan QRIS ke Cloud
+                                    &amp; TV</button>
+                                <button type="button" class="btn btn-outline" id="btn-cancel-qris-edit"
+                                    style="display:none;" onclick="AdminApp.cancelQrisEdit()">Batal</button>
                             </div>
                         </form>
                     </div>
@@ -941,7 +1159,7 @@
                         <form id="form-display-settings" class="admin-form">
                             <div class="form-group">
                                 <label>Urutan Slide</label>
-                                
+
                                 <div id="slide-order-list" class="slide-order-list">
                                     <!-- Populated by JS -->
                                 </div>
@@ -963,9 +1181,10 @@
                         <div class="section-header">
                             <div>
                                 <h3>Konten Kustom Slide Display TV</h3>
-                                
+
                             </div>
-                            <button class="btn btn-primary btn-sm" onclick="AdminApp.showModal('slideContent')">+ Tambah Konten</button>
+                            <button class="btn btn-primary btn-sm" onclick="AdminApp.showModal('slideContent')">+ Tambah
+                                Konten</button>
                         </div>
                         <div id="slideContent-list" class="data-list">
                             <p class="empty-state">Memuat data...</p>
@@ -977,12 +1196,14 @@
                 <div id="page-preview" class="admin-page" data-title="Pratinjau TV">
                     <div class="section-card">
                         <h3>Pratinjau Display TV</h3>
-                        
+
                         <div style="margin-bottom:16px">
-                            <a id="preview-link" href="../index.html" target="_blank" class="btn btn-primary">Buka Display TV (Tab Baru)</a>
+                            <a id="preview-link" href="../index.html" target="_blank" class="btn btn-primary">Buka
+                                Display TV (Tab Baru)</a>
                         </div>
                         <div class="preview-frame-wrapper">
-                            <iframe id="preview-iframe" src="../index.html" class="preview-iframe" title="Pratinjau Display TV"></iframe>
+                            <iframe id="preview-iframe" src="../index.html" class="preview-iframe"
+                                title="Pratinjau Display TV"></iframe>
                         </div>
                     </div>
                 </div>
@@ -1027,24 +1248,24 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
 
     <!-- Scripts -->
-    <script src="../assets/js/firebase-config.js?v=20261116_04"></script>
-    <script src="../assets/js/services/firestore-service.js?v=20261116_04"></script>
-    <script src="../assets/js/admin.js?v=20261116_04"></script>
+    <script src="../assets/js/firebase-config.js?v=20261126_01"></script>
+    <script src="../assets/js/services/firestore-service.js?v=20261126_01"></script>
+    <script src="../assets/js/admin.js?v=20261126_01"></script>
 
     <!-- PWA / WebAPK Service Worker Registration & Install Prompt -->
     <script>
         if ('serviceWorker' in navigator) {
-            window.addEventListener('load', function() {
-                navigator.serviceWorker.register('/admin/sw.js', { scope: '/admin' }).then(function(reg) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('/admin/sw.js', { scope: '/admin' }).then(function (reg) {
                     console.log('[PWA] Service Worker aktif di scope:', reg.scope);
-                }).catch(function(err) {
+                }).catch(function (err) {
                     console.warn('[PWA] Service Worker note:', err);
                 });
             });
         }
 
         // Tangkap event install prompt agar siap dipicu
-        window.addEventListener('beforeinstallprompt', function(e) {
+        window.addEventListener('beforeinstallprompt', function (e) {
             console.log('[PWA] Aplikasi siap diinstal sebagai WebAPK!');
             e.preventDefault();
             window.deferredPrompt = e;
@@ -1053,13 +1274,13 @@
         });
 
         // Handler klik tombol install
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             var btn = document.getElementById('pwa-install-btn');
             if (btn) {
-                btn.addEventListener('click', function() {
+                btn.addEventListener('click', function () {
                     if (window.deferredPrompt) {
                         window.deferredPrompt.prompt();
-                        window.deferredPrompt.userChoice.then(function(choice) {
+                        window.deferredPrompt.userChoice.then(function (choice) {
                             if (choice.outcome === 'accepted') {
                                 console.log('[PWA] Pengguna menyetujui instalasi.');
                                 btn.style.display = 'none';
@@ -1073,7 +1294,7 @@
             }
         });
 
-        window.addEventListener('appinstalled', function() {
+        window.addEventListener('appinstalled', function () {
             console.log('[PWA] Aplikasi Admin Masjid Teraskota berhasil diinstal!');
             window.deferredPrompt = null;
             var btn = document.getElementById('pwa-install-btn');
@@ -1081,4 +1302,5 @@
         });
     </script>
 </body>
+
 </html>
