@@ -1080,13 +1080,13 @@
             const isCurrent = (f.date === item.date) || (f.id && item.id && f.id === item.id);
             return `
                 <tr class="${isCurrent ? 'friday-row-active' : ''}">
-                    <td style="white-space:nowrap;">
-                        <span style="color:var(--gold); font-weight:800;">${formatDateShortID(f.date)}</span>
-                        ${isCurrent ? '<span style="background:var(--emerald); color:#fff; font-size:0.65rem; padding:2px 6px; border-radius:4px; margin-left:4px; font-weight:800; display:inline-block; vertical-align:middle;">PEKAN INI</span>' : ''}
+                    <td class="friday-td-date">
+                        <span class="friday-date-text">${formatDateShortID(f.date)}</span>
+                        ${isCurrent ? '<span class="friday-badge-now">PEKAN INI</span>' : ''}
                     </td>
-                    <td><strong style="color:#ffffff;">${escapeHtml(f.khatib || '-')}</strong></td>
-                    <td style="color:var(--text-white);">${escapeHtml(f.imam || '-')}</td>
-                    <td style="color:var(--cyan-text); font-size:0.9em;">${escapeHtml(f.muazin || '-')}</td>
+                    <td class="friday-td-khatib">${escapeHtml(f.khatib || '-')}</td>
+                    <td class="friday-td-imam">${escapeHtml(f.imam || '-')}</td>
+                    <td class="friday-td-muazin">${escapeHtml(f.muazin || '-')}</td>
                 </tr>
             `;
         }).join('');
@@ -1094,60 +1094,69 @@
         return {
             id: 'friday',
             html: `
-                <div class="slide slide-friday" style="display:grid; grid-template-columns: 1fr 1.15fr; gap:2vw; align-items:center; height:100%;">
+                <div class="slide slide-friday">
                     <!-- Kolom Kiri: Detail Petugas Jumat Terdekat / Pekan Ini -->
-                    <div class="slide-left-col" style="padding-right:0.5vw;">
-                        <div class="welcome-tag">
-                            <svg class="tag-icon-svg" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2c-.55 0-1 .45-1 1v1.1c-2.83.48-5 2.94-5 5.9 0 1.25.38 2.4 1.03 3.36L4 16v5h16v-5l-3.03-2.64c.65-.96 1.03-2.11 1.03-3.36 0-2.96-2.17-5.42-5-5.9V3c0-.55-.45-1-1-1zm-1 8h2v8h-2v-8z"/></svg>
-                            <span>SALAT JUMAT • PEKAN INI</span>
+                    <div class="friday-spotlight">
+                        <div class="friday-header-group">
+                            <div class="welcome-tag">
+                                <svg class="tag-icon-svg" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2c-.55 0-1 .45-1 1v1.1c-2.83.48-5 2.94-5 5.9 0 1.25.38 2.4 1.03 3.36L4 16v5h16v-5l-3.03-2.64c.65-.96 1.03-2.11 1.03-3.36 0-2.96-2.17-5.42-5-5.9V3c0-.55-.45-1-1-1zm-1 8h2v8h-2v-8z"/></svg>
+                                <span>SALAT JUMAT • PEKAN INI</span>
+                            </div>
+                            <h2 class="friday-title">Petugas Salat Jumat</h2>
+                            <div class="friday-date-pill">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                <span>Jumat, ${formatDateFullID(item.date)}</span>
+                            </div>
                         </div>
-                        <h2 class="slide-hero-title" style="margin:2px 0 8px 0; font-size:clamp(1.3rem, 1.8vw, 2.2rem);">Petugas Salat Jumat</h2>
-                        
-                        <div class="slide-info-card" style="gap:8px;">
-                            <div class="slide-meta-row">
-                                <div class="slide-meta-item" style="padding:6px 12px;">
-                                    <span class="slide-info-label" style="font-size:0.65rem;">WAKTU PELAKSANAAN</span>
-                                    <div class="slide-meta-val text-gold" style="font-size:clamp(0.85rem, 1.05vw, 1.2rem);">📅 Jumat, ${formatDateFullID(item.date)}</div>
-                                </div>
-                            </div>
 
-                            <div class="slide-info-row speaker-row" style="padding-left:12px; border-left:4px solid var(--gold);">
-                                <span class="slide-info-label" style="font-size:0.65rem;">KHATIB JUMAT</span>
-                                <div class="slide-speaker-name" style="color:var(--gold); font-size:clamp(1.2rem, 1.6vw, 2rem);">${escapeHtml(item.khatib || '-')}</div>
+                        <div class="friday-khatib-card">
+                            <div class="friday-role-header">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                                <span>KHATIB JUMAT</span>
                             </div>
-
-                            <div class="slide-meta-row">
-                                <div class="slide-meta-item" style="padding:6px 12px; flex:1;">
-                                    <span class="slide-info-label" style="font-size:0.65rem;">IMAM SALAT</span>
-                                    <div class="slide-meta-val text-white" style="font-size:clamp(0.85rem, 1vw, 1.2rem);">👳 ${escapeHtml(item.imam || '-')}</div>
-                                </div>
-                                <div class="slide-meta-item" style="padding:6px 12px; flex:1;">
-                                    <span class="slide-info-label" style="font-size:0.65rem;">MUAZIN / BILAL</span>
-                                    <div class="slide-meta-val" style="color:var(--cyan-text); font-size:clamp(0.85rem, 1vw, 1.2rem);">📢 ${escapeHtml(item.muazin || '-')}</div>
-                                </div>
-                            </div>
-
-                            ${item.tema ? `
-                            <div class="slide-desc-row" style="padding:6px 12px; border:1px solid rgba(250,204,21,0.25);">
-                                <span class="slide-info-label" style="font-size:0.65rem;">TEMA KHUTBAH</span>
-                                <p class="slide-desc-text text-gold" style="font-size:clamp(0.8rem, 0.95vw, 1.1rem); line-height:1.35;">${escapeHtml(item.tema)}</p>
-                            </div>` : ''}
+                            <div class="friday-khatib-name">${escapeHtml(item.khatib || '-')}</div>
                         </div>
+
+                        <div class="friday-officers-grid">
+                            <div class="friday-officer-card">
+                                <div class="friday-role-header">
+                                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                    <span>IMAM SALAT</span>
+                                </div>
+                                <div class="friday-officer-name">${escapeHtml(item.imam || '-')}</div>
+                            </div>
+                            <div class="friday-officer-card">
+                                <div class="friday-role-header">
+                                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                                    <span>MUAZIN / BILAL</span>
+                                </div>
+                                <div class="friday-officer-name is-cyan">${escapeHtml(item.muazin || '-')}</div>
+                            </div>
+                        </div>
+
+                        ${item.tema ? `
+                        <div class="friday-tema-card">
+                            <div class="friday-role-header">
+                                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                                <span>TEMA KHUTBAH</span>
+                            </div>
+                            <p class="friday-tema-text">${escapeHtml(item.tema)}</p>
+                        </div>` : ''}
                     </div>
 
                     <!-- Kolom Kanan: Tabel Jadwal Sholat Jumat 1 Bulan Penuh -->
-                    <div class="slide-right-col" style="height:100%; display:flex; align-items:center;">
+                    <div class="friday-schedule-col">
                         <div class="friday-month-card">
-                            <div style="color:var(--gold); font-size:clamp(0.72rem, 0.82vw, 0.95rem); font-weight:800; letter-spacing:0.8px; margin-bottom:8px; display:flex; align-items:center; gap:6px;">
-                                <svg viewBox="0 0 24 24" width="15" height="15" fill="#facc15"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+                            <div class="friday-month-header">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#facc15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                                 <span>JADWAL PETUGAS JUMAT • BULAN ${monthHeader}</span>
                             </div>
-                            <div style="overflow-x:auto; width:100%;">
+                            <div class="friday-table-wrap">
                                 <table class="friday-table">
                                     <thead>
                                         <tr>
-                                            <th style="width:22%;">Tanggal</th>
-                                            <th style="width:34%;">Khatib</th>
+                                            <th style="width:24%;">Tanggal</th>
+                                            <th style="width:32%;">Khatib</th>
                                             <th style="width:24%;">Imam</th>
                                             <th style="width:20%;">Muazin</th>
                                         </tr>
