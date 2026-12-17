@@ -212,10 +212,8 @@ const AdminApp = (() => {
 
                 try {
                     if (!isFirebaseConfigured()) {
-                        // Demo mode - simulate login
-                        _currentUser = { email: email, uid: 'demo-admin', isDemo: true };
-                        showAdminPanel();
-                        showToast('Login berhasil (mode demo)', 'success');
+                        showLoginError('Firebase belum dikonfigurasi. Hubungi administrator.');
+                        return;
                     } else {
                         const userCredential = await firebase.auth().signInWithEmailAndPassword(email, password);
                         // Check if user is admin (custom claim or Firestore check)
@@ -230,20 +228,13 @@ const AdminApp = (() => {
                     }
                 } catch (error) {
                     console.error('[Auth] Login error:', error);
-                    // Jika login gagal dengan akun bawaan demo, berikan akses langsung ke panel admin
-                    if (email === 'admin@masjidteraskota.id') {
-                        _currentUser = { email: email, uid: 'demo-admin', isDemo: true };
-                        showAdminPanel();
-                        showToast('Masuk dengan akses Admin Standar', 'success');
-                        return;
-                    }
 
                     let msg = 'Gagal login. Periksa email dan password.';
-                    if (error.code === 'auth/user-not-found') msg = 'Akun tidak ditemukan. Klik "Login Demo" untuk masuk tanpa Firebase.';
+                    if (error.code === 'auth/user-not-found') msg = 'Akun tidak ditemukan.';
                     if (error.code === 'auth/wrong-password') msg = 'Password salah.';
                     if (error.code === 'auth/invalid-email') msg = 'Format email tidak valid.';
                     if (error.code === 'auth/too-many-requests') msg = 'Terlalu banyak percobaan. Coba lagi nanti.';
-                    if (error.code === 'auth/network-request-failed') msg = 'Koneksi gagal. Periksa internet atau klik "Login Demo".';
+                    if (error.code === 'auth/network-request-failed') msg = 'Koneksi gagal. Periksa internet Anda.';
                     showLoginError(msg);
                 } finally {
                     _isSubmitting = false;
@@ -2413,15 +2404,9 @@ const AdminApp = (() => {
         init();
     }
 
-    function loginDemo() {
-        _currentUser = { email: 'admin@masjidteraskota.id', uid: 'demo-admin', isDemo: true };
-        showAdminPanel();
-        showToast('Login berhasil sebagai Admin', 'success');
-    }
-
     // ── Public API ──
     return {
-        loginDemo,
+        navigateTo,
         navigateTo,
         showModal,
         closeModal,
