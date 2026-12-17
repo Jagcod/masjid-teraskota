@@ -1086,11 +1086,15 @@ html, body {
     position: relative;
     display: flex;
     align-items: center;
+    contain: layout style paint;
+    isolation: isolate;
+    transform: translateZ(0);
 }
 
 .running-text-track {
     display: flex;
     align-items: center;
+    width: max-content;
     white-space: nowrap;
     will-change: transform;
     /* GPU-composited layer: animasi berjalan di compositor thread, bukan main thread */
